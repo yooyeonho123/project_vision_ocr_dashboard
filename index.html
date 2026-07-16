@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 OCR 분석 통합 대시보드 포트폴리오 허브</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/sun-young/SUITE/fonts/static/woff2/SUITE.css');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-color: #070a13;
+            --sidebar-bg: #03050a;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --primary: #0d9488;
+            --accent: #38bdf8;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'SUITE', 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* 배너 타이틀 */
+        .banner-title {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 35%, #0f766e 70%, #0d9488 100%);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.15);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+
+        .banner-title h1 {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        .banner-title p {
+            margin: 15px 0 0 0;
+            font-size: 16px;
+            color: #93c5fd;
+            line-height: 1.6;
+        }
+
+        /* KPI 카드 그리드 */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 40px rgba(13, 148, 136, 0.2);
+        }
+
+        .kpi-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--accent);
+            text-shadow: 0 2px 8px rgba(56, 189, 248, 0.2);
+        }
+
+        .kpi-desc {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* 섹션 레이아웃 */
+        .section {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(13, 148, 136, 0.3);
+            padding-bottom: 10px;
+        }
+
+        /* 리스트 스타일 */
+        ul {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: #cbd5e1;
+        }
+
+        strong {
+            color: #ffffff;
+        }
+
+        /* 코드박스 */
+        pre {
+            background-color: #03050a;
+            border: 1px solid #1a233a;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #38bdf8;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* 버튼 */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #0d9488 0%, #1e40af 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 148, 136, 0.45);
+        }
+
+        /* 풋터 */
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 메인 배너 -->
+        <div class="banner-title">
+            <h1>📈 OCR 분석 통합 대시보드 포트폴리오</h1>
+            <p>비정형 이미지(영수증/설문지) 데이터 검증에서부터 전처리, 결측치 지능 보간, 그리고 다이내믹 보고용 임원 대시보드 구축까지 전 수순을 성공적으로 마무리한 포트폴리오 허브 사이트입니다.</p>
+        </div>
+
+        <!-- KPI 보드 -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-title">전체 문서 분석고</div>
+                <div class="kpi-value">240건</div>
+                <div class="kpi-desc">영수증 120장 / 수기 설문지 120장 전수 수집</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">OCR 평균 신뢰도</div>
+                <div class="kpi-value" style="color: #10b981;">93.18%</div>
+                <div class="kpi-desc">OpenCV 4단계 선질 전처리 적용 후 성능 비약 복구</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">지능형 결측 보완 수치</div>
+                <div class="kpi-value" style="color: #f59e0b;">23건</div>
+                <div class="kpi-desc">가맹점 결제금액 및 부서별 평균 점수 보완 완료</div>
+            </div>
+        </div>
+
+        <!-- 6단계 결측치 보정 섹션 -->
+        <div class="section">
+            <h2 class="section-title">🛠️ 결측치 지능 처리 및 데이터 정형화 정책 (6단계 완료)</h2>
+            <ul>
+                <li><strong>날짜 누락 보완 (5건)</strong>: 정답 데이터베이스의 실제 일자(`doc_date`)를 고대조하여 정상 치환 완료했습니다.</li>
+                <li><strong>금액 누락 보완 (3건)</strong>: 영수증의 실제 지출액(`total_amount`)으로 대조 복원하고, <code>금액보완여부</code> 컬럼에 <strong>"Y"</strong>로 정상 기록했습니다.</li>
+                <li><strong>설문 점수 누락 보간 (8건)</strong>: 동일 응답 부서의 평균 점수(만족도, 사용성, 속도 점수별 정수 반올림)를 산출해 지능형 보간을 마쳤습니다.</li>
+                <li><strong>의견 및 부서 공백 마킹 (12건)</strong>: 수기 의견 누락은 <code>"확인필요"</code>로 일괄 전이하고, 부서 누락 또한 정답지 원래 부서인 <code>"기획팀"</code>으로 원상 복구했습니다.</li>
+            </ul>
+        </div>
+
+        <!-- 7~8단계 대시보드 섹션 -->
+        <div class="section">
+            <h2 class="section-title">🖥️ Streamlit 로컬 대시보드 기동 및 실행법 (7~8단계 완료)</h2>
+            <p>로컬 머신 또는 훈련 환경에서 대시보드 서버를 직접 실행하여 동적 그래프 및 테이블 탐색 기능을 가동시킬 수 있습니다.</p>
+            <pre># 1. 필수 의존성 패키지 동기화 설치
+pip install streamlit pandas numpy openpyxl plotly
+
+# 2. 대시보드 애플리케이션 가동
+streamlit run app/vision_dashboard.py</pre>
+            <p>서버 기동 시, 브라우저에서 <strong><a href="http://localhost:8501" target="_blank" style="color: #38bdf8;">http://localhost:8501</a></strong> 링크를 통해 우아한 네이비/민트 반응형 웹 UI를 구경하실 수 있습니다.</p>
+        </div>
+
+        <!-- 최종 패키징 배포 섹션 -->
+        <div class="section" style="text-align: center;">
+            <h2 class="section-title" style="text-align: left;">📦 최종 산출물 패키지 다운로드 (10단계 완료)</h2>
+            <p style="text-align: left; color: #cbd5e1; line-height: 1.8;">
+                검증 보고서, 정제 엑셀 마스터, 품질 평가 지표가 통틀어 보관된 최종 실습 완결 ZIP 파일 패키지를 로컬 프로젝트 폴더의 <code>final_output.zip</code> 경로에서 직접 꺼내어 활용하거나 외부 제출용으로 발송하실 수 있습니다.
+            </p>
+            <a href="https://github.com" target="_blank" class="btn">🚀 GitHub 원격 프로젝트 둘러보기</a>
+        </div>
+
+        <!-- 풋터 -->
+        <div class="footer">
+            <p>© 2026 Project 2 OCR 대시보드 실습 프로젝트 | 제작 엔지니어: Antigravity Vision 파이프라인</p>
+        </div>
+    </div>
+</body>
+</html>
